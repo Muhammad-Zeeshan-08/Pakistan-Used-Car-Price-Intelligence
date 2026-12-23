@@ -3,8 +3,8 @@
 Buyers and sellers of used cars in Pakistan often do not know if an asking price is
 fair. This project estimates a car's market price from its details, using PakWheels ads.
 
-Work in progress. The data checks, pipeline and model training are done. Prediction
-with input checks and the app come next.
+Work in progress. The data checks, pipeline, model training and predictions are done.
+The app comes next.
 
 ## Setup
 
@@ -50,6 +50,18 @@ The model file is not in the repository, so run this once after cloning.
 | RandomForest | 377,277 | 1,788,168 | 0.905 |
 
 The model choice and error analysis are in [reports/model_comparison.md](reports/model_comparison.md).
+
+## Estimate a price
+
+Run `python train.py` once first, then:
+
+```bash
+python predict.py --make Toyota --model Corolla --year 2018 --engine 1300 --mileage 70000 --transmission Manual --fuel Petrol --city Lahore --registered Lahore --asking-price 3900000
+```
+
+`--year`, `--body`, `--assembly` and `--asking-price` can be left out. Invalid values, such as
+a negative mileage, are rejected before the model is used. The rules, the warnings and the
+limits of the estimates are in [reports/prediction_notes.md](reports/prediction_notes.md).
 
 ## Dataset credit
 

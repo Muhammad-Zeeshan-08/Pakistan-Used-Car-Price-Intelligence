@@ -88,7 +88,8 @@ def run_batch(table: pd.DataFrame, pipe) -> pd.DataFrame:
     checked["estimated_price"] = checked["estimated_price"].astype("Int64")
     checked["difference"] = checked["difference"].astype("Int64")
     # An uploaded column with the same name as a result is kept as name_original
-    return table.join(checked[RESULT_COLUMNS], lsuffix="_original")
+    original = table.rename(columns={col: f"{col}_original" for col in RESULT_COLUMNS})
+    return pd.concat([original, checked[RESULT_COLUMNS]], axis=1)
 
 
 def to_csv(table: pd.DataFrame) -> bytes:

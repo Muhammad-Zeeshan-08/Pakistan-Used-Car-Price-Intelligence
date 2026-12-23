@@ -1,0 +1,19 @@
+# environment
+.venv/
+venv/
+.env
+
+# python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# saved models
+artifacts/
+*.joblib
+
+# local databases and editor files
+*.db
+.vscode/
+.idea/
+.DS_Store

@@ -3,8 +3,8 @@
 Buyers and sellers of used cars in Pakistan often do not know if an asking price is
 fair. This project estimates a car's market price from its details, using PakWheels ads.
 
-Work in progress. The data checks and the preprocessing pipeline are done. Model training
-and the app come next.
+Work in progress. The data checks, pipeline and model training are done. Prediction
+with input checks and the app come next.
 
 ## Setup
 
@@ -31,6 +31,25 @@ python -m pytest -q                     # tests
 python experiments/repeated_ads.py      # are the repeated ads real duplicates?
 python experiments/missing_year.py      # keep or remove ads without a year?
 ```
+
+## Train the models
+
+```bash
+python train.py              # uses 2 CPU cores
+python train.py --jobs 1     # slower, but lighter on a laptop
+```
+
+This compares a Dummy baseline, Linear Regression and a tuned Random Forest, then saves
+the winner in `artifacts/carvalue_v1.joblib`. It takes about 5 minutes and 1 GB of RAM on two cores.
+The model file is not in the repository, so run this once after cloning.
+
+| Model (validation) | MAE (PKR) | RMSE (PKR) | R2 |
+| --- | --- | --- | --- |
+| DummyRegressor | 2,413,840 | 5,923,411 | -0.044 |
+| LinearRegression | 835,455 | 3,261,848 | 0.683 |
+| RandomForest | 377,277 | 1,788,168 | 0.905 |
+
+The model choice and error analysis are in [reports/model_comparison.md](reports/model_comparison.md).
 
 ## Dataset credit
 

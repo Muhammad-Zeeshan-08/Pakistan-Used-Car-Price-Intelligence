@@ -86,10 +86,14 @@ def load_model(path: Path = MODEL_PATH):
 def get_known_names(pipe) -> dict:
     """Read the category names the saved encoder learned from the training rows."""
     encoder = pipe.named_steps["prep"].named_transformers_["cat"].named_steps["encode"]
-    return {
+    known = {
         col: [name for name in names if name != "Unknown"]
         for col, names in zip(CATEGORICAL_FEATURES, encoder.categories_)
     }
+    # The encoder puts models with fewer than 20 training ads into one shared column
+    rare = encoder.infrequent_categories_[CATEGORICAL_FEATURES.index("make_model")]
+    known["rare_models"] = [] if rare is None else list(rare)
+    return known
 
 
 def find_name(value: str, names: list) -> str | None:
@@ -123,6 +127,8 @@ def match_names(car: CarInput, known: dict) -> tuple[dict, list]:
         row["model"] = find_name(car.model, models)
         if row["model"] is None:
             raise ValueError(f"model: '{car.model}' is not in the training data for {make}")
+        if f"{make} {row['model']}" in known["rare_models"]:
+            warnings.append("The training data has fewer than 20 ads of this model, so this estimate is less reliable.")
 
     if car.body is not None:
         row["body"] = find_name(car.body, known["body"])

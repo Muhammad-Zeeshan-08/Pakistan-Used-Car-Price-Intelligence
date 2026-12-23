@@ -71,7 +71,7 @@ def test_invalid_input_never_reaches_the_model(name, value):
         def predict(self, rows):
             pytest.fail("predict() was called with an invalid input")
 
-    known = {"make": ["Toyota"], "make_model": ["Toyota Corolla"], "body": ["Sedan"], "city": ["Karachi"], "registered": ["Sindh"]}
+    known = {"make": ["Toyota"], "make_model": ["Toyota Corolla"], "body": ["Sedan"], "city": ["Karachi"], "registered": ["Sindh"], "rare_models": []}
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(predict, "get_known_names", lambda pipe: known)
         with pytest.raises(ValueError):
@@ -112,6 +112,13 @@ def test_one_crore_warning_uses_the_estimate_and_the_asking_price(pipe):
     assert "1 crore" not in warnings_for(pipe)
     assert "1 crore" in warnings_for(pipe, model="Land Cruiser")
     assert "1 crore" in warnings_for(pipe, asking_price=10_000_000)
+
+
+def test_rare_model_gives_a_warning(pipe):
+    known = predict.get_known_names(pipe)
+    assert known["rare_models"] == []
+    _, _, warnings = predict.check_car(car(), {**known, "rare_models": ["Toyota Corolla"]})
+    assert "fewer than 20 ads" in " ".join(warnings)
 
 
 def test_missing_optional_values_are_accepted(pipe):

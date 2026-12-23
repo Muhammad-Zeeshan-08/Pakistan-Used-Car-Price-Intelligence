@@ -294,7 +294,7 @@ def guide_tab() -> None:
         "- **The prices are from 2023.** The market has changed since then, and the model does not know it.\n"
         "- **They are asking prices, not sale prices.** Buyers often negotiate, so the final price can be different.\n"
         "- **Condition is not included.** Accidents, repaint, service history and trim level are not in the data.\n"
-        "- **Some cars are weak spots:** electric cars, cars above PKR 1 crore, and cars without a year.\n"
+        "- **Some cars are weak spots:** electric cars, rare models, cars above PKR 1 crore, and cars without a year.\n"
         "- **It is one opinion.** Do not use it alone for a loan, insurance or a legal valuation."
     )
     st.subheader("Data")

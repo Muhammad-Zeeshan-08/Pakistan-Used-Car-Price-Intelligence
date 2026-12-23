@@ -1,0 +1,11 @@
+segment,group,cars,MAE,median_error_%,too_low_%,average_error
+year,known,14456,361758.1,6.0,49.5,-77180.3
+year,missing,919,621395.6,7.3,49.7,-244132.7
+fuel,Electric,25,11670233.7,20.8,60.0,-4175516.2
+assembly,Local,10550,226718.5,5.2,49.1,-34889.4
+assembly,Imported,4825,706478.3,8.3,50.4,-201449.4
+price,under 10 lakh,2347,115267.0,12.1,36.6,56363.2
+price,10 to 25 lakh,4633,186257.1,7.2,45.7,40408.1
+price,25 to 50 lakh,5185,269785.7,5.0,52.7,-14999.5
+price,50 lakh to 1 crore,2506,461397.1,4.1,58.1,-94853.1
+price,1 crore and above,704,3000110.5,5.4,63.5,-1909229.0

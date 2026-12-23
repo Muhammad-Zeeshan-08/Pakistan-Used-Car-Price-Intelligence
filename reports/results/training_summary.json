@@ -1,0 +1,14 @@
+{
+  "winner": "RandomForest",
+  "best_params": {
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "random_state": 42,
+  "train_rows": 46185,
+  "validation_rows": 15375,
+  "test_set_used": false,
+  "scikit_learn": "1.10.0",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+}

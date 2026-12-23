@@ -1,7 +1,8 @@
 # Model comparison and error analysis
 
 All numbers come from `python train.py` and are saved in `reports/results/`. They are
-**validation** results in PKR. The test set has not been used.
+**validation** results in PKR. The test set was not used for any of these decisions. Its
+results are in [final_evaluation.md](final_evaluation.md).
 
 ## How the models were compared
 

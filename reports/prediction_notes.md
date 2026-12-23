@@ -29,6 +29,7 @@ rejected.
   was left missing and 6.2% when it was set to 2022 or 2023.
 - **Electric cars:** only 62 were in training.
 - **Estimate or asking price of PKR 1 crore or more:** these cars have the largest errors.
+- **Rare models:** fewer than 20 training ads.
 - **Mileage of 123,456 km, or below 1,000 km on a car from 2020 or earlier:** treated as missing.
 - **Mercedes, Tesla, Land Rover and Range Rover:** the dataset has one model name for each
   of them, so a small and a large Mercedes look alike to the model.
@@ -60,7 +61,7 @@ from the same website and the same period. A real user can see larger errors:
 4. **An average hides weak groups.** The median error is 6.0% overall but 20.8% for electric cars.
 5. **Validation is slightly optimistic.** The value limits were chosen after looking at all
    the data, and the final model was chosen with these validation rows. The sealed test set
-   will give a fairer number, but it is still 2023 PakWheels data.
+   gave a very similar result, but it is still 2023 PakWheels data.
 6. **Reposts can remain.** The same car with a changed mileage or color cannot be detected,
    so a few validation cars may also be in training.
 

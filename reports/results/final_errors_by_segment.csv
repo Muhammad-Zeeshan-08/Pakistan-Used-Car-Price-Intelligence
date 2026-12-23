@@ -1,0 +1,21 @@
+segment,group,cars,MAE,median_error_%,too_low_%,average_error,data
+year,known,14456,361758.1,6.0,49.5,-77180.3,validation
+year,missing,919,621395.6,7.3,49.7,-244132.7,validation
+fuel,Electric,25,11670233.7,20.8,60.0,-4175516.2,validation
+assembly,Local,10550,226718.5,5.2,49.1,-34889.4,validation
+assembly,Imported,4825,706478.3,8.3,50.4,-201449.4,validation
+price,under 10 lakh,2347,115267.0,12.1,36.6,56363.2,validation
+price,10 to 25 lakh,4633,186257.1,7.2,45.7,40408.1,validation
+price,25 to 50 lakh,5185,269785.7,5.0,52.7,-14999.5,validation
+price,50 lakh to 1 crore,2506,461397.1,4.1,58.1,-94853.1,validation
+price,1 crore and above,704,3000110.5,5.4,63.5,-1909229.0,validation
+year,known,14528,348568.5,6.0,49.9,-81328.9,test
+year,missing,867,673155.1,6.4,51.3,-297158.6,test
+fuel,Electric,27,11647993.0,22.8,44.4,-3599357.7,test
+assembly,Local,10604,212860.1,5.3,49.6,-18200.5,test
+assembly,Imported,4791,707672.7,8.1,50.7,-260109.6,test
+price,under 10 lakh,2261,112626.4,11.1,36.6,55255.6,test
+price,10 to 25 lakh,4725,187816.8,7.5,46.2,34178.1,test
+price,25 to 50 lakh,5200,263123.4,5.0,54.8,-25258.8,test
+price,50 lakh to 1 crore,2511,439937.1,4.0,55.2,-86278.2,test
+price,1 crore and above,698,2912066.0,5.5,64.2,-1973663.2,test

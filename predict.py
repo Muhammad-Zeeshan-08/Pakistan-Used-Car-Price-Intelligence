@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Literal
 
 import joblib
+import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
@@ -180,7 +181,7 @@ def check_car(raw: dict, known: dict) -> tuple[CarInput, dict, list]:
 
 def predict_rows(rows: list, pipe) -> list:
     """Build the same columns as in training and predict. The result is already in PKR."""
-    raw = pd.DataFrame(rows)
+    raw = pd.DataFrame(rows).fillna(np.nan)  # the imputer fills NaN but does not recognise None
     raw[["year", "engine", "mileage"]] = raw[["year", "engine", "mileage"]].astype(float)
     return pipe.predict(add_features(raw)[FEATURES]).tolist()
 

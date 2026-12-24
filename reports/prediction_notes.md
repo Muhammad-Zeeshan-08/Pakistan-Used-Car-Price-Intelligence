@@ -44,6 +44,10 @@ All 15,375 validation ads were sent through `predict.py`. It accepted 15,306 and
 69, mostly for placeholder mileage, a bad engine size or an unknown model. Every accepted
 estimate was equal to the training pipeline's own prediction, after rounding to one rupee.
 
+That check sent all the ads as one table, so it missed a bug for single cars. A blank body or
+fuel reached the model as `None` instead of `NaN`, and the imputer did not fill it. `predict_rows`
+now turns `None` into `NaN`, and a test compares one car alone with the same car in a table.
+
 `predict()` already returns PKR, because the saved pipeline undoes the log itself.
 `predict.py` does not use `expm1`.
 

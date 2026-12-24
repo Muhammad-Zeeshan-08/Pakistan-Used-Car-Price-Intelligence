@@ -130,6 +130,16 @@ def test_missing_optional_values_are_accepted(pipe):
     assert "fuel type is missing" in " ".join(result["warnings"])
 
 
+@pytest.mark.parametrize("name", ["body", "fuel"])
+def test_blank_value_gives_the_same_estimate_alone_and_in_a_table(pipe, name):
+    blank = car(**{name: None})
+    ad = add_features(pd.DataFrame([make_ad(**{name: np.nan})]))
+    alone = predict.predict_car(blank, pipe)["estimated_price"]
+    table = predict.predict_table(pd.DataFrame([blank, car()]), pipe)
+    assert alone == round(pipe.predict(ad[FEATURES])[0])
+    assert alone == table.loc[0, "estimated_price"]
+
+
 def test_unusual_values_give_warnings(pipe):
     assert "placeholder" in warnings_for(pipe, mileage=123_456)
     assert "placeholder" in warnings_for(pipe, mileage=5)
